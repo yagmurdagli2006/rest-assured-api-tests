@@ -9,6 +9,7 @@ import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
 import org.junit.jupiter.api.BeforeAll;
 
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 import static org.hamcrest.Matchers.lessThan;
@@ -24,6 +25,10 @@ public abstract class BaseApiTest {
 
     @BeforeAll
     static void setUpSpecs() {
+        // Türkçe Windows'ta "FAILURE".toLowerCase() -> "faılure" olur ve Rest Assured
+        // 4xx cevaplarını yanlış işler. Testler her makinede aynı çalışsın diye dil sabitlenir.
+        Locale.setDefault(Locale.ROOT);
+
         // Test başarısız olursa istek ve cevabı konsola yazdır (hata ayıklamayı kolaylaştırır)
         RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
 
